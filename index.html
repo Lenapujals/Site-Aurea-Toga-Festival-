@@ -4,9 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AUREA TOGA FESTIVAL</title>
+  <link rel="icon" type="image/png" href="images/Logo.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <img class ="colonnefond" src="images/colonne_droite.png">
+  <img class ="colonnefond" src="images/colonne_gauche.png">
   <header>
     <h1>AUREA TOGA FESTIVAL</h1>
   </header>
@@ -14,11 +17,51 @@
 
   <main>
     <h2>Programme</h2>
+    <button class="Tout" type="button">Tout voir</button>
+    <button class="Mardi" type="button">Mardi</button>
+    <button class="Mercredi" type="button">Mercredi</button>
+    <button class="Jeudi" type="button">Jeudi</button>
+    <search>
+      <input
+        type="search"
+        id="Recherche"
+        name="q"
+        placeholder="Entrez un mot-clé..."
+      />
+      <button type="button">Rechercher</button>
+    </search>
     <ul id="programme"></ul>
+
+    <!-- ===== JEU : L'AFFICHE MYSTÈRE ===== -->
+    <section id="jeu">
+      <h2>L'affiche mystère</h2>
+      <p class="jeu-intro">
+        L'affiche d'un événement est floutée. Devine lequel.
+        Chaque mauvaise réponse dissipe un peu le flou : plus tu trouves tôt, plus c'est fort.
+      </p>
+
+      <div class="jeu-zone">
+        <div class="affiche-cadre">
+          <div id="affiche" class="affiche"></div>
+        </div>
+
+        <div class="jeu-droite">
+          <div class="jeu-question">
+            <h3>Quel événement se cache derrière le flou ?</h3>
+            <div id="choix">
+            </div>
+            <p id="message"></p>
+            <p id="infos">Flou : 20 px · Score : 0</p>
+          </div>
+          <button id="nouvelle" type="button">Nouvelle affiche</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="js/Evenement.js"></script>
   <script src="data/evenements.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/jeu.js"></script>
 </body>
 </html>

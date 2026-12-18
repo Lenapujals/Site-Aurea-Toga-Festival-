@@ -1,0 +1,65 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background-image: url(../images/marbre.png);
+}
+
+header {
+  margin: 0;
+  padding: 1rem 70px; /* 170px = largeur d'une colonne, à ajuster */
+}
+
+main {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+p {
+  text-align: center;
+}
+h1 {
+  text-align: center;
+  text-transform: uppercase;
+  background-image: url(../images/parchemin.png);
+  background-size: cover;
+  padding: 80px;
+  margin-top: 0;
+}
+
+#programme {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: auto auto auto;
+  gap: 7rem;
+  width: 100%
+}
+
+.carte {
+display: grid;
+gap: 5px;
+border-radius: 5%;
+background-color: rgb(222, 211, 200);
+padding: 10%;
+border: solid black;
+width: 100%;
+}
+
+.colonnefond {
+display: grid;
+grid-template-columns: auto auto;
+gap: 1rem;
+width: 100%;
+justify-content: space-between;
+box-sizing: border-box;
+position: fixed;
+}
+
+button {
+  position : relative;
+  z-index: 10;
+}
+search {
+  position : relative;
+  z-index: 10;
+}

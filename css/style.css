@@ -1,22 +1,218 @@
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
+  background-image: url(../images/marbre.png);
 }
 
-header,
+header {
+  margin: 0;
+  padding: 1rem 70px; /* 170px = largeur d'une colonne, à ajuster */
+}
+
 main {
   max-width: 70rem;
   margin: 0 auto;
   padding: 1rem;
+}
+p {
+  text-align: center;
+}
+h1 {
+  text-align: center;
+  text-transform: uppercase;
+  background-image: url(../images/parchemin.png);
+  background-size: cover;
+  padding: 80px;
+  margin-top: 0;
 }
 
 #programme {
   list-style: none;
   padding: 0;
   display: grid;
-  gap: 1rem;
+  grid-template-columns: auto auto auto;
+  gap: 7rem;
+  width: 100%
 }
 
 .carte {
+display: grid;
+gap: 5px;
+border-radius: 5%;
+background-color: rgb(222, 211, 200);
+padding: 10%;
+border: solid black;
+width: 100%;
+}
 
+.colonnefond {
+display: grid;
+grid-template-columns: auto auto;
+gap: 1rem;
+width: 100%;
+justify-content: space-between;
+box-sizing: border-box;
+position: fixed;
+}
+
+button {
+  position : relative;
+  z-index: 10;
+}
+search {
+  position : relative;
+  z-index: 10;
+}
+
+/* ===== JEU : L'AFFICHE MYSTÈRE ===== */
+#jeu {
+  position: relative;
+  z-index: 10; /* passe devant les colonnes en fond */
+  margin-top: 4rem;
+  padding: 1.5rem 2rem 2rem;
+  background-color: rgba(250, 248, 244, 0.95);
+  border: solid black;
+  border-radius: 20px;
+}
+
+#jeu h2 {
+  margin-top: 0;
+}
+
+#jeu p {
+  text-align: left; /* annule le "p { text-align: center }" général */
+}
+
+.jeu-intro {
+  color: #555;
+}
+
+.jeu-zone {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* Le cadre coupe le flou qui déborde sur les bords */
+.affiche-cadre {
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 3 / 4;
+}
+
+.affiche {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  color: #fff8e6;
+  text-align: center;
+  transform: scale(1.1); /* évite les bords flous transparents */
+  transition: filter 0.6s ease;
+}
+
+.affiche-festival {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+}
+
+.affiche-titre {
+  font-size: 2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.affiche-date {
+  font-size: 1rem;
+}
+
+.jeu-question {
+  background-color: #f1eee8;
+  border-radius: 12px;
+  padding: 1.2rem;
+}
+
+.jeu-question h3 {
+  margin-top: 0;
+}
+
+#choix {
+  display: grid;
+  gap: 0.7rem;
+}
+
+#jeu button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.choix {
+  text-align: left;
+  padding: 0.9rem 1rem;
+  background: white;
+  border: 2px solid #222;
+  border-radius: 10px;
+}
+
+.choix:hover:not(:disabled) {
+  background: #fbf3df;
+}
+
+.choix:disabled {
+  cursor: default;
+}
+
+.choix.faux {
+  border-color: #b33;
+  background: #f8e1e1;
+  color: #888;
+  text-decoration: line-through;
+}
+
+.choix.juste {
+  border-color: #2a7a3a;
+  background: #dff3e3;
+  color: #222;
+  font-weight: bold;
+}
+
+#message {
+  min-height: 1.4em;
+  font-weight: bold;
+}
+
+#infos {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+#nouvelle {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.9rem;
+  background: white;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+#nouvelle:hover {
+  border-color: #222;
+}
+
+/* Sur téléphone : l'affiche passe au-dessus des réponses */
+@media (max-width: 700px) {
+  .jeu-zone {
+    grid-template-columns: 1fr;
+  }
+  .affiche-cadre {
+    max-width: 300px;
+    margin: 0 auto;
+  }
 }
